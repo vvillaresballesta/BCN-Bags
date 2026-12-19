@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luggage storage near Sants Station, Barcelona | SantsBags</title>
-<meta name="claude:search" content="Bilingual (English/Spanish) landing page for luggage storage near Barcelona Sants station. Travellers pick date, times and number of bags, see the price, check a map of drop-off points with Google Maps links and book via WhatsApp. Similar to Radical Storage or Bounce.">
+<title>Luggage storage in Barcelona | BCN Bags</title>
+<meta name="claude:search" content="Bilingual (English/Spanish) landing page for luggage storage in Barcelona. Travellers pick date, times and number of bags, see the price, check a map of drop-off points with Google Maps links and book via WhatsApp. Similar to Radical Storage or Bounce.">
 <style>
 :root{--bg:#fbfaf7;--fg:#1d2433;--mut:#5d6677;--card:#fff;--line:#e4e1d8;--acc:#e8590c;--accfg:#fff;--map:#eef1ee;--st:#d8dcd6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--fg:#eef0f5;--mut:#9aa3b5;--card:#1d212c;--line:#2d3342;--acc:#ff8a3d;--accfg:#14171f;--map:#1a2029;--st:#2b3340}}
@@ -45,6 +45,7 @@ section{padding:26px 0}h2{font-size:26px;margin:0 0 16px}
 .pt{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px}
 .pt b{display:block}.pt span{font-size:13px;color:var(--mut)}
 .pt a{display:inline-block;margin-top:8px;color:var(--acc);font-weight:700;font-size:14px}
+.vm{background:var(--acc);color:var(--accfg);border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px;margin:8px 10px 0 0;display:inline-block}
 details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
 details p{color:var(--mut);margin:8px 0 0}
 footer{padding:26px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
@@ -53,7 +54,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid 
 <body>
 <div class="w">
 <header>
-<div class="logo">Sants<span>Bags</span></div>
+<div class="logo">BCN<span>Bags</span></div>
 <div class="hr">
 <div class="lang" role="group" aria-label="Language"><button id="bEN" class="on" type="button">EN</button><button id="bES" type="button">ES</button></div>
 <a class="btn" href="#book" data-t="cta">Book now</a>
@@ -62,11 +63,11 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid 
 
 <div class="hero">
 <div>
-<h1 data-t="h1">Luggage storage near Sants Station. Explore Barcelona hands-free.</h1>
-<p class="sub" data-t="sub">Safe luggage storage in shops and stays a few minutes from the station. Book in one minute, no account needed.</p>
+<h1 data-t="h1">Luggage storage in Barcelona. Explore the city hands-free.</h1>
+<p class="sub" data-t="sub">Safe luggage storage in shops and stays across Barcelona. Book in one minute, no account needed.</p>
 <ul class="ok">
 <li data-t="b1">From €7 per bag per day</li>
-<li data-t="b2">Drop-off points a short walk from the station</li>
+<li data-t="b2">Drop-off points across Barcelona</li>
 <li data-t="b3">Free cancellation up to 24 h before</li>
 <li data-t="b4">Your bags are covered by our insurance</li>
 </ul>
@@ -75,7 +76,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid 
 <div class="card" id="book">
 <h2 style="font-size:22px;margin-bottom:4px" data-t="ft">Book your luggage storage</h2>
 <label for="zona" data-t="lz">Area</label>
-<select id="zona"><option value="z1" data-t="z1">Sants Station area (5 min walk)</option><option value="z2" data-t="z2">Plaça de Sants area</option></select>
+<select id="zona"><option value="z1" data-t="z1">Anywhere in Barcelona (we suggest the closest point)</option><option value="z2" data-t="z2">Ciutat Vella (Gothic Quarter, El Born, Raval)</option><option value="z3" data-t="z3">Eixample (Sagrada Família, Passeig de Gràcia)</option><option value="z4" data-t="z4">Near a train station, airport bus or the port</option></select>
 <div class="row">
 <div><label for="fecha" data-t="ld">Date</label><input type="date" id="fecha"></div>
 <div><label for="maletas" data-t="lb">Bags</label><input type="number" id="maletas" min="1" max="10" value="1"></div>
@@ -87,6 +88,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid 
 <label for="nombre" data-t="ln">Your name</label><input id="nombre" data-ph="pn" placeholder="Full name">
 <div class="tot"><span data-t="tt">Estimated total</span><b id="total">€7.00</b></div>
 <button class="p" id="enviar" style="width:100%" data-t="send">Book via WhatsApp</button>
+<a class="btn" id="pay" target="_blank" rel="noopener" href="#" style="display:none;margin-top:10px;text-align:center;background:transparent;color:var(--acc);border:2px solid var(--acc)" data-t="pay">Booking confirmed? Pay online</a>
 <p class="note" data-t="nt">We confirm availability and send the exact address on WhatsApp. You pay once confirmed.</p>
 </div>
 </div>
@@ -94,17 +96,11 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid 
 <section>
 <h2 data-t="hm">Where to drop your bags</h2>
 <div class="mapbox">
-<svg viewBox="0 0 600 340" role="img" aria-label="Map of drop-off points near Sants Station">
-<g stroke="var(--st)" stroke-width="10" fill="none" stroke-linecap="round">
-<path d="M0 250H600"/><path d="M0 110L600 60"/><path d="M180 0L230 340"/><path d="M400 0L380 340"/>
-</g>
-<g stroke="var(--st)" stroke-width="4" fill="none"><path d="M0 180H600"/><path d="M80 0L100 340"/><path d="M520 0L540 340"/><path d="M0 40H600"/></g>
-<g id="pins"></g>
-</svg>
+<iframe id="gmap" title="Google Maps" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" style="border:0;width:100%;height:380px;display:block" src="https://www.google.com/maps?q=Barcelona,+Spain&hl=en&z=12&output=embed"></iframe>
 <div class="pts" id="pts"></div>
 </div>
-<p class="note" style="padding:0 4px" data-t="mn">Schematic map. Exact addresses are shared when you confirm your booking.</p>
-<p style="margin-top:12px"><a class="btn" id="gmaps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Barcelona+Sants+Estacio" data-t="og">Open Sants Station in Google Maps</a></p>
+<p class="note" style="padding:0 4px" data-t="mn">Pins are example points. Exact addresses are shared when you confirm your booking.</p>
+<p style="margin-top:12px"><a class="btn" id="gmaps" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Barcelona" data-t="og">Open Barcelona in Google Maps</a> <a class="btn" id="wl" target="_blank" rel="noopener" href="#" style="background:transparent;color:var(--acc);border:2px solid var(--acc)" data-t="wl">Find a point near you</a></p>
 </section>
 
 <section>
@@ -124,25 +120,33 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid 
 <details><summary data-t="q4">How do I pay?</summary><p data-t="a4">When your booking is confirmed, through a secure payment link.</p></details>
 </section>
 
-<footer data-t="fo">© SantsBags · Barcelona · Contact us on WhatsApp</footer>
+<section id="legal">
+<h2 data-t="hl">Legal</h2>
+<details><summary data-t="q5">Terms of service</summary><p data-t="a5">Terms</p></details>
+<details><summary data-t="q6">Cancellation and refunds</summary><p data-t="a6">Cancel</p></details>
+<details><summary data-t="q7">Privacy policy</summary><p data-t="a7">Privacy</p></details>
+</section>
+
+<footer data-t="fo">© BCN Bags · Barcelona · Contact us on WhatsApp</footer>
 </div>
 
 <script>
 (function(){
 var PHONE="34600000000"; // CHANGE: your WhatsApp number (country code, no +)
 var PRICE=7;
+var PAY_LINK=""; // CHANGE: your Stripe payment link, e.g. https://buy.stripe.com/xxxx
 // Drop-off points: replace with your real locations once agreed. lat/lng place the pin.
 var POINTS=[
- {n:{en:"Point 1 · Sants (example)",es:"Punto 1 · Sants (ejemplo)"},lat:41.3815,lng:2.1372},
- {n:{en:"Point 2 · Plaça de Sants (example)",es:"Punto 2 · Plaça de Sants (ejemplo)"},lat:41.3765,lng:2.1425},
- {n:{en:"Point 3 · Hostafrancs (example)",es:"Punto 3 · Hostafrancs (ejemplo)"},lat:41.3738,lng:2.1469}
+ {n:{en:"Point 1 · Ciutat Vella (example)",es:"Punto 1 · Ciutat Vella (ejemplo)"},lat:41.3833,lng:2.1769},
+ {n:{en:"Point 2 · Eixample (example)",es:"Punto 2 · Eixample (ejemplo)"},lat:41.3917,lng:2.1649},
+ {n:{en:"Point 3 · Sagrada Família (example)",es:"Punto 3 · Sagrada Família (ejemplo)"},lat:41.4036,lng:2.1744}
 ];
-var ST={lat:41.3790,lng:2.1400};
+var ST={lat:41.3950,lng:2.1700};
 var T={
-en:{cta:"Book now",h1:"Luggage storage near Sants Station. Explore Barcelona hands-free.",sub:"Safe luggage storage in shops and stays a few minutes from the station. Book in one minute, no account needed.",b1:"From €7 per bag per day",b2:"Drop-off points a short walk from the station",b3:"Free cancellation up to 24 h before",b4:"Your bags are covered by our insurance",ft:"Book your luggage storage",lz:"Area",z1:"Sants Station area (5 min walk)",z2:"Plaça de Sants area",ld:"Date",lb:"Bags",li:"Drop-off time",lo:"Pick-up time",ln:"Your name",pn:"Full name",tt:"Estimated total",send:"Book via WhatsApp",nt:"We confirm availability and send the exact address on WhatsApp. You pay once confirmed.",hm:"Where to drop your bags",mn:"Schematic map. Exact addresses are shared when you confirm your booking.",og:"Open Sants Station in Google Maps",dir:"Directions",hw:"How it works",s1t:"Book",s1:"Choose your date, times and number of bags.",s2t:"Drop off",s2:"We tell you the point. Leave your bags and get your receipt.",s3t:"Pick up",s3:"Come back within your time slot and carry on with your trip.",hf:"FAQ",q1:"What can I leave?",a1:"Suitcases, backpacks and travel bags. No valuables, cash, documents, dangerous goods or perishables.",q2:"What if I am late to pick up?",a2:"An extra full day is charged. Message us on WhatsApp and we will sort it out.",q3:"Are my bags insured?",a3:"Yes, with liability cover. The exact terms are sent with your confirmation.",q4:"How do I pay?",a4:"When your booking is confirmed, through a secure payment link.",fo:"© SantsBags · Barcelona · Contact us on WhatsApp",
- msg:"Hi, I would like to book luggage storage.",area:"Area",date:"Date",bags:"Bags",drop:"Drop-off",pick:"Pick-up",total:"Estimated total",name:"Name",title:"Luggage storage near Sants Station, Barcelona | SantsBags"},
-es:{cta:"Reservar",h1:"Consigna de equipaje cerca de Sants. Recorre Barcelona sin cargar maletas.",sub:"Consigna segura en comercios y alojamientos a pocos minutos de la estación. Reserva en un minuto, sin registro.",b1:"Desde 7 € por maleta y día",b2:"Puntos de entrega a pocos minutos andando de la estación",b3:"Cancelación gratuita hasta 24 h antes",b4:"Tus maletas están cubiertas por nuestro seguro",ft:"Reserva tu consigna",lz:"Zona",z1:"Zona Estació de Sants (5 min andando)",z2:"Zona Plaça de Sants",ld:"Fecha",lb:"Maletas",li:"Hora de entrega",lo:"Hora de recogida",ln:"Tu nombre",pn:"Nombre y apellido",tt:"Total estimado",send:"Reservar por WhatsApp",nt:"Te confirmamos disponibilidad y la dirección exacta por WhatsApp. Pagas al confirmar.",hm:"Dónde dejar tus maletas",mn:"Mapa esquemático. Las direcciones exactas se envían al confirmar la reserva.",og:"Abrir Estació de Sants en Google Maps",dir:"Cómo llegar",hw:"Cómo funciona",s1t:"Reserva",s1:"Elige fecha, horas y número de maletas.",s2t:"Entrega",s2:"Te indicamos el punto. Dejas las maletas y recibes tu comprobante.",s3t:"Recoge",s3:"Vuelve dentro de tu horario y sigue con tu viaje.",hf:"Preguntas frecuentes",q1:"¿Qué puedo dejar?",a1:"Maletas, mochilas y bolsas de viaje. No se admiten objetos de valor, dinero, documentos, mercancías peligrosas ni perecederos.",q2:"¿Qué pasa si llego tarde a recoger?",a2:"Se cobra un día adicional completo. Escríbenos por WhatsApp y lo resolvemos.",q3:"¿Mis maletas están aseguradas?",a3:"Sí, con cobertura de responsabilidad civil. Las condiciones exactas se envían con tu confirmación.",q4:"¿Cómo se paga?",a4:"Al confirmar la reserva, con un enlace de pago seguro.",fo:"© SantsBags · Barcelona · Contacto por WhatsApp",
- msg:"Hola, quiero reservar consigna de equipaje.",area:"Zona",date:"Fecha",bags:"Maletas",drop:"Entrega",pick:"Recogida",total:"Total estimado",name:"Nombre",title:"Consigna de equipaje cerca de Sants, Barcelona | SantsBags"}
+en:{cta:"Book now",h1:"Luggage storage in Barcelona. Explore the city hands-free.",sub:"Safe luggage storage in shops and stays across Barcelona. Book in one minute, no account needed.",b1:"From €7 per bag per day",b2:"Drop-off points across Barcelona",b3:"Free cancellation up to 24 h before",b4:"Your bags are covered by our insurance",ft:"Book your luggage storage",lz:"Area",z1:"Anywhere in Barcelona (we suggest the closest point)",z2:"Ciutat Vella (Gothic Quarter, El Born, Raval)",z3:"Eixample (Sagrada Família, Passeig de Gràcia)",z4:"Near a train station, airport bus or the port",ld:"Date",lb:"Bags",li:"Drop-off time",lo:"Pick-up time",ln:"Your name",pn:"Full name",tt:"Estimated total",send:"Book via WhatsApp",nt:"We confirm availability and send the exact address on WhatsApp. You pay once confirmed.",hm:"Where to drop your bags",mn:"Pins are example points. Exact addresses are shared when you confirm your booking.",og:"Open Barcelona in Google Maps",wl:"Find a point near you",wlm:"Hi, I would like luggage storage near: ",dir:"Directions",st:"All of Barcelona",vm:"Show on map",hw:"How it works",s1t:"Book",s1:"Choose your date, times and number of bags.",s2t:"Drop off",s2:"We tell you the point. Leave your bags and get your receipt.",s3t:"Pick up",s3:"Come back within your time slot and carry on with your trip.",hf:"FAQ",q1:"What can I leave?",a1:"Suitcases, backpacks and travel bags. No valuables, cash, documents, dangerous goods or perishables.",q2:"What if I am late to pick up?",a2:"An extra full day is charged. Message us on WhatsApp and we will sort it out.",q3:"Are my bags insured?",a3:"Yes, with liability cover. The exact terms are sent with your confirmation.",q4:"How do I pay?",a4:"When your booking is confirmed, through a secure payment link.",fo:"© BCN Bags · Barcelona · Contact us on WhatsApp",hl:"Legal",q5:"Terms of service",a5:"Service provided by [LEGAL NAME], NIF [NIF], [ADDRESS] (the Provider). We store your luggage at partner locations in Barcelona for the dates and times you book. Prices are per bag per day, VAT included. Accepted: suitcases, backpacks and travel bags. Not accepted: valuables, cash, documents, high-value electronics, medication, dangerous goods, perishables and animals. By booking you declare that your bags contain no prohibited items. Late pick-up is charged as an additional full day. Bags not collected within 7 days after the end of the booking may be treated as abandoned under applicable law. Our liability is limited to €[X] per bag, covered by our civil liability insurance, except in cases of wilful misconduct or gross negligence. Any damage or loss must be reported at pick-up or within 24 hours by WhatsApp. These terms are governed by Spanish law and consumers keep the rights granted by mandatory law.",q6:"Cancellation and refunds",a6:"Free cancellation up to 24 hours before the drop-off time, with a full refund to the original payment method within 5 to 10 business days. Cancellations made later and no-shows are not refunded. If we have to cancel (for example, the location is closed), you get a full refund or we move your bags to another point at no extra cost.",q7:"Privacy policy",a7:"Controller: [LEGAL NAME], [EMAIL]. We use your name, phone number and booking details to manage your reservation (performance of the contract). Card payments are processed by Stripe and we never see your card number. We share data only with the partner location that holds your bags and with our payment and messaging providers (Stripe, WhatsApp). We keep data for as long as the booking and our legal and tax obligations require. You can ask for access, correction, deletion, restriction or portability at [EMAIL], and you can complain to the Spanish Data Protection Agency (AEPD). This site does not use tracking cookies; it only stores your language choice in your browser.",pay:"Booking confirmed? Pay online",
+ msg:"Hi, I would like to book luggage storage.",area:"Area",date:"Date",bags:"Bags",drop:"Drop-off",pick:"Pick-up",total:"Estimated total",name:"Name",title:"Luggage storage in Barcelona | BCN Bags"},
+es:{cta:"Reservar",h1:"Consigna de equipaje en Barcelona. Recorre la ciudad sin cargar maletas.",sub:"Consigna segura en comercios y alojamientos de Barcelona. Reserva en un minuto, sin registro.",b1:"Desde 7 € por maleta y día",b2:"Puntos de entrega por toda Barcelona",b3:"Cancelación gratuita hasta 24 h antes",b4:"Tus maletas están cubiertas por nuestro seguro",ft:"Reserva tu consigna",lz:"Zona",z1:"Cualquier zona de Barcelona (te sugerimos el punto más cercano)",z2:"Ciutat Vella (Gótico, El Born, Raval)",z3:"Eixample (Sagrada Família, Passeig de Gràcia)",z4:"Cerca de una estación, del bus del aeropuerto o del puerto",ld:"Fecha",lb:"Maletas",li:"Hora de entrega",lo:"Hora de recogida",ln:"Tu nombre",pn:"Nombre y apellido",tt:"Total estimado",send:"Reservar por WhatsApp",nt:"Te confirmamos disponibilidad y la dirección exacta por WhatsApp. Pagas al confirmar.",hm:"Dónde dejar tus maletas",mn:"Los puntos son de ejemplo. Las direcciones exactas se envían al confirmar la reserva.",og:"Abrir Barcelona en Google Maps",wl:"Encuentra un punto cerca de ti",wlm:"Hola, me gustaría una consigna cerca de: ",dir:"Cómo llegar",st:"Toda Barcelona",vm:"Ver en el mapa",hw:"Cómo funciona",s1t:"Reserva",s1:"Elige fecha, horas y número de maletas.",s2t:"Entrega",s2:"Te indicamos el punto. Dejas las maletas y recibes tu comprobante.",s3t:"Recoge",s3:"Vuelve dentro de tu horario y sigue con tu viaje.",hf:"Preguntas frecuentes",q1:"¿Qué puedo dejar?",a1:"Maletas, mochilas y bolsas de viaje. No se admiten objetos de valor, dinero, documentos, mercancías peligrosas ni perecederos.",q2:"¿Qué pasa si llego tarde a recoger?",a2:"Se cobra un día adicional completo. Escríbenos por WhatsApp y lo resolvemos.",q3:"¿Mis maletas están aseguradas?",a3:"Sí, con cobertura de responsabilidad civil. Las condiciones exactas se envían con tu confirmación.",q4:"¿Cómo se paga?",a4:"Al confirmar la reserva, con un enlace de pago seguro.",fo:"© BCN Bags · Barcelona · Contacto por WhatsApp",hl:"Legal",q5:"Condiciones del servicio",a5:"Servicio prestado por [NOMBRE LEGAL], NIF [NIF], [DIRECCIÓN] (el Prestador). Custodiamos tu equipaje en puntos colaboradores de Barcelona durante las fechas y horas que reserves. Los precios son por maleta y día, IVA incluido. Se admiten: maletas, mochilas y bolsas de viaje. No se admiten: objetos de valor, dinero, documentos, electrónica de alto valor, medicamentos, mercancías peligrosas, perecederos ni animales. Al reservar declaras que tu equipaje no contiene objetos prohibidos. La recogida tardía se cobra como un día completo adicional. El equipaje no recogido en los 7 días posteriores al fin de la reserva podrá considerarse abandonado conforme a la ley aplicable. Nuestra responsabilidad se limita a [X] € por maleta, cubierta por nuestro seguro de responsabilidad civil, salvo dolo o negligencia grave. Cualquier daño o pérdida debe comunicarse en la recogida o en 24 horas por WhatsApp. Estas condiciones se rigen por la ley española y los consumidores conservan los derechos que les reconoce la normativa imperativa.",q6:"Cancelación y reembolsos",a6:"Cancelación gratuita hasta 24 horas antes de la hora de entrega, con reembolso íntegro al medio de pago original en un plazo de 5 a 10 días hábiles. Las cancelaciones posteriores y las no presentaciones no se reembolsan. Si tenemos que cancelar (por ejemplo, porque el local está cerrado), recibes el reembolso íntegro o trasladamos tus maletas a otro punto sin coste.",q7:"Política de privacidad",a7:"Responsable: [NOMBRE LEGAL], [EMAIL]. Usamos tu nombre, teléfono y datos de la reserva para gestionarla (ejecución del contrato). Los pagos con tarjeta los procesa Stripe y nosotros nunca vemos el número de tu tarjeta. Solo compartimos datos con el punto colaborador que custodia tus maletas y con nuestros proveedores de pago y mensajería (Stripe, WhatsApp). Conservamos los datos el tiempo que exijan la reserva y nuestras obligaciones legales y fiscales. Puedes solicitar acceso, rectificación, supresión, limitación o portabilidad en [EMAIL] y reclamar ante la Agencia Española de Protección de Datos (AEPD). Esta web no usa cookies de seguimiento; solo guarda en tu navegador el idioma elegido.",pay:"¿Reserva confirmada? Paga online",
+ msg:"Hola, quiero reservar consigna de equipaje.",area:"Zona",date:"Fecha",bags:"Maletas",drop:"Entrega",pick:"Recogida",total:"Total estimado",name:"Nombre",title:"Consigna de equipaje en Barcelona | BCN Bags"}
 };
 var L="en";
 try{var s=localStorage.getItem("sb-lang");if(s==="es"||s==="en")L=s;}catch(e){}
@@ -153,15 +157,10 @@ function money(v){return L==="en"?"€"+v.toFixed(2):v.toFixed(2).replace(".",",
 function calc(){tot.textContent=money(n()*PRICE)}
 function proj(p){var x=300+(p.lng-ST.lng)*8200,y=170-(p.lat-ST.lat)*11000;return [Math.max(30,Math.min(570,x)),Math.max(30,Math.min(310,y))]}
 function pins(){
- var g="",c="";
- var st=proj(ST);
- g+='<g transform="translate('+st[0]+','+st[1]+')"><rect x="-14" y="-14" width="28" height="28" rx="6" fill="var(--fg)"/><text y="6" text-anchor="middle" font-size="16" fill="var(--bg)">🚆</text></g>';
+ var t=T[L],c='<div class="pt"><b>'+t.st+'</b><button type="button" class="vm" data-i="-1">'+t.vm+'</button></div>';
  POINTS.forEach(function(p,i){
-  var q=proj(p);
-  g+='<g transform="translate('+q[0]+','+q[1]+')"><circle r="15" fill="var(--acc)"/><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accfg)">'+(i+1)+'</text></g>';
-  c+='<div class="pt"><b>'+p.n[L]+'</b><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng+'&travelmode=walking">'+T[L].dir+' →</a></div>';
+  c+='<div class="pt"><b>'+p.n[L]+'</b><button type="button" class="vm" data-i="'+i+'">'+t.vm+'</button><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng+'&travelmode=walking">'+t.dir+' →</a></div>';
  });
- document.getElementById("pins").innerHTML=g;
  document.getElementById("pts").innerHTML=c;
 }
 function setLang(l){
@@ -172,11 +171,19 @@ function setLang(l){
  document.getElementById("bEN").className=l==="en"?"on":"";
  document.getElementById("bES").className=l==="es"?"on":"";
  try{localStorage.setItem("sb-lang",l)}catch(e){}
+ document.getElementById("wl").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(T[l].wlm);
+ var pay=document.getElementById("pay");if(PAY_LINK){pay.href=PAY_LINK;pay.style.display="block"}
  pins();calc();
 }
 document.getElementById("bEN").onclick=function(){setLang("en")};
 document.getElementById("bES").onclick=function(){setLang("es")};
 m.addEventListener("input",calc);
+document.getElementById("pts").addEventListener("click",function(e){
+ var b=e.target.closest("button[data-i]");if(!b)return;
+ var i=parseInt(b.getAttribute("data-i"),10),q;
+ if(i<0){q="Barcelona,+Spain&z=12"}else{q=POINTS[i].lat+","+POINTS[i].lng+"&z=17"}
+ document.getElementById("gmap").src="https://www.google.com/maps?q="+q+"&hl="+L+"&output=embed";
+});
 document.getElementById("enviar").addEventListener("click",function(){
  var t=T[L],z=document.getElementById("zona"),nom=document.getElementById("nombre").value.trim();
  var msg=t.msg+"\n"+t.area+": "+z.options[z.selectedIndex].text+"\n"+t.date+": "+f.value+"\n"+t.bags+": "+n()+
